@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+uploads/
+*.user
+*.suo
+.env
+.idea/
+.vscode/
