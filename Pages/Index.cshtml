@@ -1,0 +1,24 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="jumbotron">
+    <h1>Welcome to AmandaNoty</h1>
+    <p class="lead">Police case registration and docket management.</p>
+</div>
+
+@if (User?.Identity?.IsAuthenticated ?? false)
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Signed in as @User.Identity.Name</h5>
+            <p class="card-text">Use the navigation to manage dockets, upload documents, or perform assessments.</p>
+        </div>
+    </div>
+}
+else
+{
+    <p>Please <a href="/Account/Login">log in</a> to continue.</p>
+}

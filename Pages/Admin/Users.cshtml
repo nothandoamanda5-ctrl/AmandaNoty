@@ -1,0 +1,48 @@
+@page
+@model AmandaNoty.Pages.Admin.UsersModel
+@using Microsoft.AspNetCore.Identity
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<h2>User Management</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Users)
+    {
+        <tr>
+            <td>@u.UserName</td>
+            <td>@u.Email</td>
+            <td>
+                @foreach (var r in Model.Roles)
+                {
+                    var inRole = Model.UserRolesDict.ContainsKey(u.Id) && Model.UserRolesDict[u.Id].Contains(r.Name!);
+                    <span class="badge bg-secondary me-1">@r.Name</span>
+                }
+            </td>
+            <td>
+                <form method="post" class="d-inline">
+                    <input type="hidden" name="userId" value="@u.Id" />
+                    <select name="role" class="form-select d-inline w-auto">
+                        @foreach (var r in Model.Roles)
+                        {
+                            <option value="@r.Name">@r.Name</option>
+                        }
+                    </select>
+                    <button type="submit" name="action" value="add" class="btn btn-sm btn-success">Add Role</button>
+                    <button type="submit" name="action" value="remove" class="btn btn-sm btn-danger">Remove Role</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
